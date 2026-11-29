@@ -172,8 +172,6 @@ function privateRename(script, pos, id, new_script) {
 			} else if (ch == '\\') {
 				++pos;
 			}
-		} else if (ch == "'" || ch == '"') {
-			instring = ch;
 		} else if (intemplate) {
 			if (ch == "`") {
 				intemplate = false;
@@ -183,6 +181,8 @@ function privateRename(script, pos, id, new_script) {
 			} else if (ch == '\\') {
 				++pos;
 			}
+		} else if (ch == "'" || ch == '"') {
+			instring = ch;
 		} else if (ch == "`") {
 			intemplate = true;
 		} else if (ch == '/') {
