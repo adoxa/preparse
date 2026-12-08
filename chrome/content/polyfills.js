@@ -17,6 +17,10 @@ window.preparse ??= function() {
 		return new Response(this).text();
 	}
 
+	Blob.prototype.arrayBuffer ??= function arrayBuffer() {
+		return new Response(this).arrayBuffer();
+	}
+
 	Intl.RelativeTimeFormat.prototype.formatToParts ??= function formatToParts(value, unit) {
 		let fraction = value % 1;
 		value = this.format(value, unit);
