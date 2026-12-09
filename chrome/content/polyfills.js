@@ -21,6 +21,25 @@ window.preparse ??= function() {
 		return new Response(this).arrayBuffer();
 	}
 
+	if (!("ariaControlsElements" in Element.prototype)) {
+		Object.defineProperty(Element.prototype, "ariaControlsElements", {
+			enumerable: true,
+			configurable: true,
+			get() {
+				if (!this.pp_aria_controls) {
+					Object.defineProperty(this, "pp_aria_controls", {
+						value: this.getAttribute("aria-controls")?.split()
+								   .map(c => document.getElementById(c)) || []
+					});
+				}
+				return this.pp_aria_controls;
+			},
+			set(value) {
+				// ignore
+			}
+		});
+	}
+
 	Intl.RelativeTimeFormat.prototype.formatToParts ??= function formatToParts(value, unit) {
 		let fraction = value % 1;
 		value = this.format(value, unit);
