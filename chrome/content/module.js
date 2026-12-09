@@ -354,7 +354,7 @@ var pp = function() {
 				new_js = "";
 			}
 		} else {
-			new_js = preparseWorker(request, t);
+			new_js = preparseWorker(request, t, preparse.patchImports);
 			if (t.activate) {
 				setActive(t.cfg, true);
 				delete t.activate;

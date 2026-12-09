@@ -6,7 +6,7 @@ Components.utils.import("resource://gre/modules/Console.jsm");
 const GHWORKER = "https://github.com/assets-cdn/worker/";
 
 
-function preparseWorker(request, listener) {
+function preparseWorker(request, listener, patchImports) {
 	var importmap = listener.cfg.importmap;
 	var old_js = listener.receivedData.join("");
 	var new_js = old_js;
@@ -14,7 +14,7 @@ function preparseWorker(request, listener) {
 		if (listener.html) {
 			function process(match, tag, script, tag_close) {
 				tag = tag.replaceAll("integrity", "no-integrity");
-				if (tag.includes("importmap")) {
+				if (patchImports && tag.includes("importmap")) {
 					importmap = JSON.parse(script).imports;
 					for (let i in importmap) {
 						let imp = importmap[i];
@@ -41,7 +41,7 @@ function preparseWorker(request, listener) {
 			if (old_js.startsWith("/* eslint-disable no-var */") && old_js.includes("!check")) {
 				new_js = old_js.replaceAll("window.unsupportedBrowser = true", "");
 			} else {
-				new_js = rename(old_js, importmap);
+				new_js = rename(old_js, importmap, patchImports);
 				if (request.URI?.spec.startsWith(GHWORKER)) {
 					// GitHub uses module workers, replace with script import.
 					// The script checks performance, which isn't available to
@@ -78,7 +78,7 @@ function preparseWorker(request, listener) {
 }
 
 
-function rename(script, importmap, importmeta=true) {
+function rename(script, importmap, importmeta) {
 	if (importmap) {
 		function map_import(match, kw, quote, name) {
 			let importname;
