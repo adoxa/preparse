@@ -132,6 +132,29 @@ window.preparse ??= function() {
 		document.adoptedStyleSheets = [];
 	}
 
+	try {
+		document.querySelector(":defined");
+	} catch (e) {
+		function hook(obj, name) {
+			const org = obj[name];
+			Object.defineProperty(obj, name, {
+				enumerable: true,
+				configurable: true,
+				writable: true,
+				value(selector) {
+					// Consider everything defined.
+					selector = selector.replaceAll(":not(:defined)", ".pp-not-defined")
+									   .replaceAll(":defined", "");
+					return org.call(this, selector);
+				}
+			})
+		}
+		hook(Document.prototype, "querySelector");
+		hook(Document.prototype, "querySelectorAll");
+		hook(Element.prototype, "querySelector");
+		hook(Element.prototype, "querySelectorAll");
+	}
+
 	// Check if the plural of 1.0 is "one" - IMDb wants it to be "other".
 	if (new Intl.PluralRules("en", {minimumFractionDigits: 1}).select(1) == "one") {
 		const select_org = Intl.PluralRules.prototype.select;
