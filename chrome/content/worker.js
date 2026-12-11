@@ -197,10 +197,10 @@ function privateRename(script, pos, id, new_script) {
 			} else {
 				// Assume a regex if the previous character is '('
 				// (function or comparison), '=' (assignment or comparison) or
-				// '!' (comparison).
+				// '!', '&' or '|' (comparison).
 				let prev = pos;
 				while (--prev > 0 && /\s/.test(script[prev])) ;
-				if ("(=!".includes(script[prev])) {
+				if ("(=!&|".includes(script[prev])) {
 					instring = ch;
 				}
 			}
