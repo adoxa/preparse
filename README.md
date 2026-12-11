@@ -1,19 +1,26 @@
-Implement or work around some things missing from UXP.
+Implement or work around some things missing from UXP (version indicates when
+native support was added to Pale Moon).
 
-* AVIF support (assuming AV1 is enabled);
-* renames private elements to include the class name;
-* implements import maps;
-* implements `import.meta.resolve`;
-* provides a `commit` stub for `IDBTransaction`;
-* implements `formatToParts` for `Intl.RelativeTimeFormat` (overriding the bundled one);
-* implements `narrowSymbol` for currency `NumberFormat`;
-* implements basic `unit` style for `NumberFormat` (U.S. English only, no "per" or `supportedValuesOf` support);
-* moves `<form>` outside of `<table>` or inside `<td>`;
-* implements `replaceSync` for `CSSStyleSheet` (if you haven't updated, yet);
-* implements `text` for `Blob`.
+* AVIF support (assuming AV1 is supported);
+* rename private elements to include the class name;
+* implement import maps & `import.meta.resolve` (35.1.0);
+* provide a `commit` stub for `IDBTransaction`;
+* implement `formatToParts` for `Intl.RelativeTimeFormat` (overriding the bundled one);
+* implement `narrowSymbol` for currency `NumberFormat`;
+* implement basic `unit` style for `NumberFormat` (U.S. English only, no "per" or `supportedValuesOf` support);
+* ensure forms inside tables use ids;
+* implement `replaceSync` for `CSSStyleSheet` (35.0.0);
+* implement `text` & `arrayBuffer` for `Blob`;
+* provide a fix for `toLocaleString` failing in `BigInt` (35.0.2);
+* provide `shortOffset` & `longOffset` time zone name options for `Intl.DateTimeFormat`;
+* implement `window.reportError` (as an alias for `console.error`);
+* partial support of `ariaControlsElements` for `Element`;
+* ignore querying `:defined` pseudo-selectors.
 
-In addition it detects Discourse and succeeds its browser check; allows Google searches
-to work with Javascript disabled; and passes some of IMDb's polyfill tests.
+In addition it detects Discourse and succeeds its browser check; allows Google
+searches to work with Javascript disabled; passes some of IMDb's polyfill tests;
+and imports some of GitHub's workers.
 
-The default is to auto-detect what it can (Discourse & import maps are detected on load;
-private elements & `import.meta.resolve` will be detected on error, causing a reload).
+The default is to auto-detect what it can (Discourse & import maps are detected
+on load; private elements & `import.meta.resolve` may be detected on error,
+causing a reload).
