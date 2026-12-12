@@ -11,7 +11,7 @@ native support was added to Pale Moon).
 * ensure forms inside tables use ids;
 * implement `replaceSync` for `CSSStyleSheet` (35.0.0);
 * implement `text` & `arrayBuffer` for `Blob`;
-* provide a fix for `toLocaleString` failing in `BigInt` (35.0.2);
+* provide a fix for `toLocaleString` failing in `BigInt` (35.1.0);
 * provide `shortOffset` & `longOffset` time zone name options for `Intl.DateTimeFormat`;
 * implement `window.reportError` (as an alias for `console.error`);
 * partial support of `ariaControlsElements` for `Element`;
