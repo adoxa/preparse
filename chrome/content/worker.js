@@ -41,7 +41,7 @@ function preparseWorker(request, listener, patchImports) {
 			if (old_js.startsWith("/* eslint-disable no-var */") && old_js.includes("!check")) {
 				new_js = old_js.replaceAll("window.unsupportedBrowser = true", "");
 			} else {
-				new_js = rename(old_js, importmap, patchImports);
+				new_js = rename(old_js, importmap);
 				if (request.URI?.spec.startsWith(GHWORKER)) {
 					// GitHub uses module workers, replace with script import.
 					// The script checks performance, which isn't available to
@@ -78,7 +78,7 @@ function preparseWorker(request, listener, patchImports) {
 }
 
 
-function rename(script, importmap, importmeta) {
+function rename(script, importmap, importmeta=true) {
 	if (importmap) {
 		function map_import(match, kw, quote, name) {
 			let importname;
