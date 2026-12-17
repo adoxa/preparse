@@ -143,7 +143,8 @@ window.preparse ??= function() {
 				writable: true,
 				value(selector) {
 					// Consider everything defined.
-					selector = selector.replaceAll(":not(:defined)", ".pp-not-defined")
+					selector = selector.toString()
+									   .replaceAll(":not(:defined)", ".pp-not-defined")
 									   .replaceAll(":defined", "");
 					return org.call(this, selector);
 				}
