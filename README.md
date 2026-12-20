@@ -9,6 +9,7 @@ native support was added to Pale Moon).
 * implement `formatToParts` for `Intl.RelativeTimeFormat` (overriding the bundled one);
 * implement `narrowSymbol` for currency `NumberFormat`;
 * implement basic `unit` style for `NumberFormat` (U.S. English only, no "per" or `supportedValuesOf` support);
+* implement `formatRange` for `Intl.DateTimeFormat`;
 * ensure forms inside tables use ids;
 * implement `replaceSync` for `CSSStyleSheet` (35.0.0);
 * implement `text` & `arrayBuffer` for `Blob`;

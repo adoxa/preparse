@@ -76,6 +76,31 @@ window.preparse ??= function() {
 		return parts;
 	};
 
+	Intl.DateTimeFormat.prototype.formatRange ??= function formatRange(startDate, endDate) {
+		let start = this.format(startDate), end = this.format(endDate);
+		if (start == end) {
+			return start;
+		}
+		try {
+			if (startDate.toDateString() == endDate.toDateString()) {
+				let options = this.resolvedOptions();
+				if (options.dateStyle || options.weekday
+					 || options.day || options.month || options.year
+					 || (!options.day && !options.month && !options.year)) {
+					delete options.dateStyle;
+					delete options.weekday;
+					delete options.day;
+					delete options.month;
+					delete options.year;
+					end = Intl.DateTimeFormat(options.locale, options).format(endDate);
+				}
+			}
+		} catch {
+			// ignore
+		}
+		return `${start} - ${end}`
+	}
+
 	try {
 		new BigInt(1).toLocaleString();
 	} catch (e) {
