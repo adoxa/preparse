@@ -85,8 +85,7 @@ window.preparse ??= function() {
 			if (startDate.toDateString() == endDate.toDateString()) {
 				let options = this.resolvedOptions();
 				if (options.dateStyle || options.weekday
-					 || options.day || options.month || options.year
-					 || (!options.day && !options.month && !options.year)) {
+					|| options.day || options.month || options.year) {
 					delete options.dateStyle;
 					delete options.weekday;
 					delete options.day;
