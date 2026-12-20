@@ -5,6 +5,7 @@ native support was added to Pale Moon).
 * rename private elements to include the class name;
 * implement import maps (35.1.0);
 * implement `import.meta.resolve`;
+* expand export aliases;
 * provide a `commit` stub for `IDBTransaction`;
 * implement `formatToParts` for `Intl.RelativeTimeFormat` (overriding the bundled one);
 * implement `narrowSymbol` for currency `NumberFormat`;

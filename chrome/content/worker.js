@@ -156,6 +156,9 @@ function rename(script, importmap, importmeta=true) {
 		script = `import.meta.resolve=function(u){${use_map}return new URL(u,import.meta.url).href};` + script;
 	}
 
+	// Expand export aliases.
+	script = script.replaceAll(/export\s*\*\s*as\s*(\S+)\s*from\s*((["'])(?:.*?)\3)/g, "import * as $1 from $2; export { $1 }");
+
 	return script;
 }
 

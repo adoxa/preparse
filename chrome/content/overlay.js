@@ -233,6 +233,7 @@
 		if (cfg?.state == "auto" && !cfg.active) {
 			if (event.message.startsWith("TypeError: this['#") ||
 				event.message.includes("import.meta.resolve") ||
+				event.message.includes("missing keyword 'from' after export") ||
 				event.error == "Preparse reload")
 			{
 				cfg.reload = cfg.active = true;
