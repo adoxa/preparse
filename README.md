@@ -3,7 +3,7 @@ native support was added to Pale Moon).
 
 * AVIF support (assuming AV1 is supported);
 * rename private elements to include the class name;
-* implement import maps (35.1.0);
+* implement import maps (35.1.0, but currently ignored);
 * implement `import.meta.resolve`;
 * expand export aliases;
 * provide a `commit` stub for `IDBTransaction`;

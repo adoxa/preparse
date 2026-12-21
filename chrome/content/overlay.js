@@ -1,7 +1,9 @@
 (function() {
 	Components.utils.import("chrome://preparse/content/module.js");
 	preparse.worker = window.Worker;
-	preparse.patchImports = !HTMLScriptElement.supports;
+	// There seems to be some sort of flaw in the native implementation,
+	// override it for now.
+	preparse.patchImports = true; //!HTMLScriptElement.supports;
 
 	const stringBundle = Services.strings.createBundle("chrome://preparse/locale/menu.properties");
 	const getString = stringBundle.GetStringFromName;
