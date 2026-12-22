@@ -25,5 +25,5 @@ searches to work with Javascript disabled; passes some of IMDb's polyfill tests;
 and imports some of GitHub's workers.
 
 The default is to auto-detect what it can (Discourse & import maps are detected
-on load; private elements & `import.meta.resolve` may be detected on error,
-causing a reload).
+on load; private elements, `import.meta.resolve` and exports may be detected on
+error, causing a reload).
