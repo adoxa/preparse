@@ -338,7 +338,7 @@ var pp = function() {
 					worker.postMessage({type: "avif", data: t.receivedData}, t.receivedData);
 					worker.onmessage = function onmessage(event) {
 						if (event.data.type == "avif") {
-							decodeMov(event.data.data, t.browser._contentWindow)
+							decodeMov(event.data.data)
 							.then(bmp => worker.postMessage({type: "bmp", ...bmp}, [bmp.data]))
 							.catch(err => worker.postMessage({type: "err", data: err}));
 						} else /* ("bmp" or "err") */ {
@@ -419,7 +419,8 @@ var pp = function() {
 
 
 	// Decode AVIF data using native browser's AV1 decoder.
-	function decodeMov(arr, window) {
+	function decodeMov(arr) {
+		const window = Services.appShell.hiddenDOMWindow;
 		const blob = new window.Blob([arr], {type: "video/mp4"});
 		const blobURL = window.URL.createObjectURL(blob);
 		let disableAV1;
