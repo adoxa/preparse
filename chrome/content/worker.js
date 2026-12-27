@@ -14,7 +14,7 @@ function preparseWorker(request, listener, patchImports) {
 		if (listener.html) {
 			function process(match, tag, script, tag_close) {
 				tag = tag.replaceAll("integrity", "no-integrity");
-				if (patchImports && tag.includes("importmap")) {
+				if (tag.includes("importmap")) {
 					importmap = JSON.parse(script).imports;
 					for (let i in importmap) {
 						let imp = importmap[i];
@@ -27,10 +27,15 @@ function preparseWorker(request, listener, patchImports) {
 						}
 					}
 					listener.cfg.importmap = importmap;
-					script = "window.importmap = " + JSON.stringify(importmap);
-					tag = tag.replace("importmap", "");
+					if (patchImports) {
+						tag = tag.replace("importmap", "");
+						script = "";
+					} else {
+						script += tag_close + tag.replace("importmap", "");
+					}
+					script += "window.importmap = " + JSON.stringify(importmap);
 				} else if (script.length) {
-					script = rename(script, importmap, false);
+					script = rename(script, patchImports, importmap, false);
 				}
 				return tag + script + tag_close;
 			}
@@ -41,7 +46,7 @@ function preparseWorker(request, listener, patchImports) {
 			if (old_js.startsWith("/* eslint-disable no-var */") && old_js.includes("!check")) {
 				new_js = old_js.replaceAll("window.unsupportedBrowser = true", "");
 			} else {
-				new_js = rename(old_js, importmap);
+				new_js = rename(old_js, patchImports, importmap);
 				if (request.URI?.spec.startsWith(GHWORKER)) {
 					// GitHub uses module workers, replace with script import.
 					// The script checks performance, which isn't available to
@@ -78,8 +83,8 @@ function preparseWorker(request, listener, patchImports) {
 }
 
 
-function rename(script, importmap, importmeta=true) {
-	if (importmap) {
+function rename(script, patchImports, importmap, importmeta=true) {
+	if (patchImports && importmap) {
 		function map_import(match, kw, quote, name) {
 			let importname;
 			if (name in importmap) {
