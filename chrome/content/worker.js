@@ -6,7 +6,7 @@ Components.utils.import("resource://gre/modules/Console.jsm");
 const GHWORKER = "https://github.com/assets-cdn/worker/";
 
 
-function preparseWorker(request, listener, patchImports) {
+function preparseWorker(request, listener, options) {
 	var importmap = listener.cfg.importmap;
 	var old_js = listener.receivedData.join("");
 	var new_js = old_js;
@@ -27,7 +27,7 @@ function preparseWorker(request, listener, patchImports) {
 						}
 					}
 					listener.cfg.importmap = importmap;
-					if (patchImports) {
+					if (options.patchImports) {
 						tag = tag.replace("importmap", "");
 						script = "";
 					} else {
@@ -35,7 +35,7 @@ function preparseWorker(request, listener, patchImports) {
 					}
 					script += "window.importmap = " + JSON.stringify(importmap);
 				} else if (script.length) {
-					script = rename(script, patchImports, importmap, false);
+					script = rename(script, options, importmap, false);
 				}
 				return tag + script + tag_close;
 			}
@@ -46,7 +46,7 @@ function preparseWorker(request, listener, patchImports) {
 			if (old_js.startsWith("/* eslint-disable no-var */") && old_js.includes("!check")) {
 				new_js = old_js.replaceAll("window.unsupportedBrowser = true", "");
 			} else {
-				new_js = rename(old_js, patchImports, importmap);
+				new_js = rename(old_js, options, importmap);
 				if (request.URI?.spec.startsWith(GHWORKER)) {
 					// GitHub uses module workers, replace with script import.
 					// The script checks performance, which isn't available to
@@ -83,8 +83,8 @@ function preparseWorker(request, listener, patchImports) {
 }
 
 
-function rename(script, patchImports, importmap, importmeta=true) {
-	if (patchImports && importmap) {
+function rename(script, options, importmap, importmeta=true) {
+	if (options.patchImports && importmap) {
 		function map_import(match, kw, quote, name) {
 			let importname;
 			if (name in importmap) {
@@ -137,22 +137,24 @@ function rename(script, patchImports, importmap, importmeta=true) {
 		}
 	}
 
-	// Prefix private elements from extended classes with the new class name.
-	// E.g. "class Y extends X { #e }" becomes "#Y_e".
-	let classes = Array.from(script.matchAll(/[^$\w]([$\w]+)\s*=\s*(?:[$\w]+\))?class(?: [$\w]+)? extends|class ([$\w]+) extends/g));
-	if (classes.length) {
-		let new_script = [script.slice(0, classes[0]?.index)];
-		for (let i = 0; i < classes.length; ++i) {
-			let id = (classes[i][1] || classes[i][2]) + "_";
-			let start = classes[i].index;
-			let end = privateRename(script, start, id, new_script);
-			// Skip nested classes.
-			while (end > classes[i+1]?.index) {
-				++i;
+	if (options.patchPrivate) {
+		// Prefix private elements from extended classes with the new class name.
+		// E.g. "class Y extends X { #e }" becomes "#Y_e".
+		let classes = Array.from(script.matchAll(/[^$\w]([$\w]+)\s*=\s*(?:[$\w]+\))?class(?: [$\w]+)? extends|class ([$\w]+) extends/g));
+		if (classes.length) {
+			let new_script = [script.slice(0, classes[0]?.index)];
+			for (let i = 0; i < classes.length; ++i) {
+				let id = (classes[i][1] || classes[i][2]) + "_";
+				let start = classes[i].index;
+				let end = privateRename(script, start, id, new_script);
+				// Skip nested classes.
+				while (end > classes[i+1]?.index) {
+					++i;
+				}
+				new_script.push(script.slice(end, classes[i+1]?.index));
 			}
-			new_script.push(script.slice(end, classes[i+1]?.index));
+			script = new_script.join("");
 		}
-		script = new_script.join("");
 	}
 
 	// Provide import.meta.resolve, if necessary.

@@ -1,7 +1,26 @@
 (function() {
 	Components.utils.import("chrome://preparse/content/module.js");
 	preparse.worker = window.Worker;
-	preparse.patchImports = !HTMLScriptElement.supports;
+	preparse.options = {
+		patchImports: !HTMLScriptElement.supports,
+		patchPrivate: function() {
+			class A {
+				#e;
+				sete() {
+					this.#e = 1;
+				}
+			}
+			class B extends A {
+				#e;
+				broken() {
+					this.#e = 2;
+					this.sete();
+					return this.#e != 2;
+				}
+			}
+			return new B().broken();
+		}(),
+	};
 
 	const stringBundle = Services.strings.createBundle("chrome://preparse/locale/menu.properties");
 	const getString = stringBundle.GetStringFromName;
