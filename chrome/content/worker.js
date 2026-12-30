@@ -233,16 +233,26 @@ function privateRename(script, pos, id, new_script) {
 
 // Ensure forms inside tables have an id and use that id for the form elements.
 function addTableFormIds(html) {
-	let table, form, element;
+	let table, form, element, scripts = 0;
 	let tables, forms = 0, start = 0, new_html = [];
-	const reTable = /<table\b/gi;
+	const reTable = /<(?:table|\/?script)\b/gi;
 	const reForm = /<form\b([^>]*)|<\/?table\b/gi;
 	const reElement = /<(?:button|fieldset|input|object|output|select|textarea)\b([^>]*)|<\/form\b/gi;
 	while ((table = reTable.exec(html))) {
+		table = table[0].toLowerCase();
+		if (table == "<script") {
+			++scripts;
+			continue;
+		} else if (table == "</script") {
+			--scripts;
+			continue;
+		} else if (scripts) {
+			continue;
+		}
 		tables = 1;
 		reForm.lastIndex = reTable.lastIndex;
 		while ((form = reForm.exec(html))) {
-			tag = form[0][1].toLowerCase();
+			const tag = form[0][1].toLowerCase();
 			if (tag == "t") {
 				++tables;
 			} else if (tag == "/") {
