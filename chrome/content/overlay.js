@@ -73,7 +73,7 @@
 	function update_text() {
 		var enabled = get_enabled();
 		update_status_text(enabled[0], enabled[1]);
-		update_menu(enabled[0]);
+		update_menu(enabled);
 	}
 
 	function get_enabled() {
@@ -82,8 +82,9 @@
 	}
 
 	function update_menu(enabled) {
-		document.getElementById("enable_preparse").setAttribute("checked", enabled ? "true" : "false");
-		document.getElementById("disable_preparse").setAttribute("checked", enabled ? "false" : "true");
+		document.getElementById("auto_preparse").setAttribute("checked", enabled[1] == "auto" ? "true" : "false");
+		document.getElementById("enable_preparse").setAttribute("checked", enabled[0] === true ? "true" : "false");
+		document.getElementById("disable_preparse").setAttribute("checked", enabled[0] === false ? "true" : "false");
 	}
 
 	function update_status_text(enabled, state) {
@@ -187,7 +188,7 @@
 		var cfg = selected_config();
 		if (cfg != null) {
 			cfg.active = active;
-			cfg.state = active ? "on" : "off";
+			cfg.state = active === null ? "auto" : active ? "on" : "off";
 			update_text();
 		}
 	}
@@ -198,6 +199,10 @@
 
 	function enable() {
 		set_active(true);
+	}
+
+	function auto() {
+		set_active(null);
 	}
 
 	var activationObserver = {
@@ -213,6 +218,7 @@
 	function load() {
 		hookup_tabs();
 		document.getElementById("preparseStatus").addEventListener("click", toggle, false);
+		document.getElementById("auto_preparse").addEventListener("command", auto, false);
 		document.getElementById("enable_preparse").addEventListener("command", enable, false);
 		document.getElementById("disable_preparse").addEventListener("command", disable, false);
 		update_text();

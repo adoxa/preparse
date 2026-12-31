@@ -20,8 +20,9 @@
 	<menupopup id="taskPopup">
 		<menu id="appmenu_preparse" label="&menu.label;" insertafter="devToolsSeparator">
 			<menupopup>
+				<menuitem label="&menu.Auto.label;" id="auto_preparse" type="checkbox" checked="true"/>
 				<menuitem label="&menu.Enable.label;" id="enable_preparse" type="checkbox" checked="false"/>
-				<menuitem label="&menu.Disable.label;" id="disable_preparse" type="checkbox" checked="true"/>
+				<menuitem label="&menu.Disable.label;" id="disable_preparse" type="checkbox" checked="false"/>
 			</menupopup>
 		</menu>
 	</menupopup>

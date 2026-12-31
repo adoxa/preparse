@@ -8,8 +8,9 @@
 	<menupopup id="menu_ToolsPopup">
 		<menu id="appmenu_preparse" label="&menu.label;" insertafter="devToolsSeparator">
 			<menupopup>
+				<menuitem type="checkbox" checked="true" id="auto_preparse" label="&menu.Auto.label;"/>
 				<menuitem type="checkbox" checked="false" id="enable_preparse" label="&menu.Enable.label;"/>
-				<menuitem type="checkbox" checked="true" id="disable_preparse" label="&menu.Disable.label;"/>
+				<menuitem type="checkbox" checked="false" id="disable_preparse" label="&menu.Disable.label;"/>
 			</menupopup>
 		</menu>
 	</menupopup>

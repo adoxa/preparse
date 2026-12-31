@@ -1,5 +1,6 @@
 <!ENTITY status.label "#">
 <!ENTITY menu.label "Preparse">
+<!ENTITY menu.Auto.label "Auto for Current Tab">
 <!ENTITY menu.Enable.label "Enable for Current Tab">
 <!ENTITY menu.Disable.label "Disable for Current Tab">
 <!ENTITY options.InitialState.title "Initial State">

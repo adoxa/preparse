@@ -1,5 +1,6 @@
 <!ENTITY status.label "#">
 <!ENTITY menu.label "Preparse">
+<!ENTITY menu.Auto.label "Авто для данной вкладки">
 <!ENTITY menu.Enable.label "Включить для данной вкладки">
 <!ENTITY menu.Disable.label "Отключить для данной вкладки">
 <!ENTITY options.InitialState.title "Начальное состояние">
