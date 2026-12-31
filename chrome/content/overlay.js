@@ -1,5 +1,6 @@
 (function() {
 	Components.utils.import("chrome://preparse/content/module.js");
+	Components.utils.import("resource://gre/modules/Services.jsm");
 	preparse.worker = window.Worker;
 	preparse.options = {
 		patchImports: !HTMLScriptElement.supports,
@@ -21,6 +22,39 @@
 			return new B().broken();
 		}(),
 	};
+
+	!function() {
+		const window = Services.appShell.hiddenDOMWindow;
+		function check_error(event) {
+			if (event.message.endsWith("resolve is not a function")) {
+				preparse.options.addImportResolve = true;
+			} else if (event.message.endsWith("export *")) {
+				preparse.options.patchExportStar = true;
+			}
+			event.preventDefault();
+		}
+		function check(code) {
+			const script = window.document.createElement("script");
+			script.type = "module";
+			script.text = code;
+			// Use an arrow function to create a separate function for each
+			// check (not really needed on UXP, but is on Firefox, so just in
+			// case UXP gets a similar update).
+			window.addEventListener("error", event => check_error(event), {once: true});
+			window.document.head.appendChild(script);
+			script.remove();
+		}
+		if (preparse.options.patchImports) {
+			preparse.options.addImportResolve = true;
+		} else {
+			// This will error either because resolve is not a function,
+			// or undefined is not an import.
+			check("import.meta.resolve()");
+		}
+		// This will error either because it expects nothing before from,
+		// or nowhere is unexpected after.
+		check("export * as nothing from nowhere");
+	}();
 
 	const stringBundle = Services.strings.createBundle("chrome://preparse/locale/menu.properties");
 	const getString = stringBundle.GetStringFromName;

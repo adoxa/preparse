@@ -39,7 +39,9 @@ function preparseWorker(request, listener, options) {
 				}
 				return tag + script + tag_close;
 			}
-			new_js = old_js.replaceAll(/(<script.*?>)(.*?)(<\/script>)/gis, process);
+			if (options.addImportResolve) {
+				new_js = old_js.replaceAll(/(<script.*?>)(.*?)(<\/script>)/gis, process);
+			}
 			new_js = addTableFormIds(new_js);
 		} else {
 			// Discourse's browser-detect.
@@ -158,13 +160,15 @@ function rename(script, options, importmap, importmeta=true) {
 	}
 
 	// Provide import.meta.resolve, if necessary.
-	if (importmeta && script.includes("import.meta.resolve")) {
+	if (options.addImportResolve && importmeta && script.includes("import.meta.resolve")) {
 		let use_map = importmap ? "u=window.importmap?.[u]||u;" : "";
 		script = `import.meta.resolve=function(u){${use_map}return new URL(u,import.meta.url).href};` + script;
 	}
 
 	// Expand export aliases.
-	script = script.replaceAll(/export\s*\*\s*as\s*(\S+)\s*from\s*((["'])(?:.*?)\3)/g, "import * as $1 from $2; export { $1 }");
+	if (options.patchExportStar) {
+		script = script.replaceAll(/export\s*\*\s*as\s*(\S+)\s*from\s*((["'])(?:.*?)\3)/g, "import * as $1 from $2; export { $1 }");
+	}
 
 	return script;
 }
